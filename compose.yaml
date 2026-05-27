@@ -1,0 +1,15 @@
+services:
+  oracle-free:
+    # This article targets Oracle AI Database 26ai Free. The Oracle Free
+    # container's latest tag is mutable, so verify the database banner after pull.
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-memory-db
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PWD: Oracle_4U_demo
+    volumes:
+      - oracle-free-data:/opt/oracle/oradata
+
+volumes:
+  oracle-free-data:
